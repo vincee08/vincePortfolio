@@ -1,53 +1,72 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import { portfolioData } from "@/data/portfolio";
+import { Cpu, Server } from "lucide-react";
+import { OrbitalTechStack } from "@/components/ui/OrbitalTechStack";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 20, scale: 0.95 },
+  show:   {
+    opacity: 1, y: 0, scale: 1,
+    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] as const },
+  },
+};
+
+const stagger = {
+  hidden: {},
+  show:   { transition: { staggerChildren: 0.055, delayChildren: 0.05 } },
+};
+
+// Map tech name to Devicon URL paths
+const getTechLogo = (tech: string) => {
+  const map: Record<string, string> = {
+    "React": "react/react-original.svg",
+    "Next.js": "nextjs/nextjs-original.svg",
+    "Tailwind CSS": "tailwindcss/tailwindcss-original.svg",
+    "Framer Motion": "framermotion/framermotion-original.svg",
+    "TypeScript": "typescript/typescript-original.svg",
+    "Node.js": "nodejs/nodejs-original.svg",
+    "PHP": "php/php-original.svg",
+    "Express": "express/express-original.svg",
+    "Python": "python/python-original.svg",
+    "MySQL": "mysql/mysql-original.svg",
+    "PostgreSQL": "postgresql/postgresql-original.svg",
+    "MongoDB": "mongodb/mongodb-original.svg",
+    "Git": "git/git-original.svg",
+    "Docker": "docker/docker-original.svg",
+    "AWS": "amazonwebservices/amazonwebservices-original-wordmark.svg",
+    "Linux": "linux/linux-original.svg",
+  };
+
+  if (map[tech]) {
+    return `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${map[tech]}`;
+  }
+  return null;
+};
+
+// Fallback Lucide icons for concepts
+const getFallbackIcon = (tech: string) => {
+  if (tech === "REST APIs") return Server;
+  if (tech === "IoT Sensors") return Cpu;
+  return null;
+};
 
 export function TechStack() {
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const item = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0 }
-  };
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const isInView   = useInView(sectionRef, { once: true, margin: "-60px" });
 
   return (
-    <section className="py-24 border-y border-gray-200 dark:border-white/10 bg-gray-50/50 dark:bg-black/50 backdrop-blur-sm transition-colors duration-300">
+    <section
+      ref={sectionRef}
+      className="py-12 -mt-20 relative bg-transparent"
+    >
       <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-          {Object.entries(portfolioData.techStack).map(([category, skills], i) => (
-            <div key={category}>
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-6 uppercase tracking-wider flex items-center transition-colors">
-                <span className="w-8 h-px bg-blue-600 dark:bg-blue-500 mr-4"></span>
-                {category}
-              </h3>
-              <motion.div 
-                variants={container}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true }}
-                className="flex flex-wrap gap-3"
-              >
-                {skills.map((skill) => (
-                  <motion.span
-                    key={skill}
-                    variants={item}
-                    className="px-4 py-2 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-lg text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:border-blue-500/50 transition-colors cursor-default shadow-sm dark:shadow-none"
-                  >
-                    {skill}
-                  </motion.span>
-                ))}
-              </motion.div>
-            </div>
-          ))}
+
+
+        <div className="w-full flex justify-center">
+          <OrbitalTechStack />
         </div>
       </div>
     </section>

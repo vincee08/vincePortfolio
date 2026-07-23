@@ -1,77 +1,53 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Award, Calendar } from "lucide-react";
-import Image from "next/image";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import { portfolioData } from "@/data/portfolio";
+import { CertificateCarousel } from "../ui/CertificateCarousel";
 
 export function Certifications() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const isInView   = useInView(sectionRef, { once: true, margin: "-80px" });
+
   return (
-    <section id="certifications" className="py-32 relative bg-gray-50 dark:bg-[#030303] transition-colors duration-300">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-20 max-w-3xl mx-auto">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-bold mb-6 text-gray-900 dark:text-white"
-          >
-            Professional <span className="text-blue-600 dark:text-blue-500">Credibility</span>
-          </motion.h2>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-xl text-gray-600 dark:text-gray-400"
-          >
-            Continuous learning and official recognitions that validate my expertise.
-          </motion.p>
-        </div>
+    <section
+      id="certifications"
+      ref={sectionRef}
+      className="py-32 relative bg-transparent overflow-hidden"
+    >
+      {/* Decorative orbs */}
+      <div className="absolute top-1/3 right-8 w-64 h-64 bg-white/[0.025] rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-1/3 left-8 w-64 h-64 bg-white/[0.025] rounded-full blur-[100px] pointer-events-none" />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {portfolioData.certifications.map((cert, index) => (
-            <motion.div
-              key={cert.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-3xl overflow-hidden hover:shadow-xl dark:hover:bg-white/10 transition-all duration-300 group"
-            >
-              {/* Image Preview */}
-              <div className="w-full aspect-[4/3] relative bg-gray-100 dark:bg-black/50 overflow-hidden">
-                <div className="absolute inset-0 flex items-center justify-center text-gray-300 dark:text-gray-700">
-                  <Award size={64} className="opacity-20" />
-                </div>
-                {/* Fallback image if user hasn't added the real image yet */}
-                <Image
-                  src={cert.image}
-                  alt={cert.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out z-10"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).style.display = 'none';
-                  }}
-                />
-              </div>
+      <div className="container mx-auto px-6 relative z-10 w-full max-w-[100vw] overflow-hidden sm:overflow-visible">
 
-              {/* Content */}
-              <div className="p-8">
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 line-clamp-2">{cert.title}</h3>
-                <p className="text-blue-600 dark:text-blue-400 font-medium mb-4 flex items-center gap-2">
-                  <Award size={16} />
-                  {cert.issuer}
-                </p>
-                <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
-                  <Calendar size={14} className="mr-2" />
-                  Issued {cert.date}
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="text-center mb-12 max-w-3xl mx-auto"
+        >
+          <div className="section-label mx-auto mb-6">Credentials</div>
+          <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tighter text-white mb-5">
+            Professional{" "}
+            <span className="text-gradient-mono">Credibility</span>
+          </h2>
+          <p className="text-[#C6BCAF] text-lg leading-relaxed">
+            Continuous learning and official recognitions that validate my
+            expertise. Explore my extended portfolio of credentials below.
+          </p>
+        </motion.div>
+
+        {/* 3D Carousel */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={isInView ? { opacity: 1, scale: 1 } : {}}
+          transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="w-full"
+        >
+          <CertificateCarousel certificates={portfolioData.certifications} />
+        </motion.div>
       </div>
     </section>
   );

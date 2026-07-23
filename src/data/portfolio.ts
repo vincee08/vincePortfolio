@@ -18,7 +18,7 @@ export const portfolioData = {
     location: "Davao City, Philippines",
     availability: "Available for new projects",
     status: "available", // available, busy, limited
-    profileImage: "/assets/portfolio-profile.png",
+    profileImage: "/assets/portfolio-profile-black-transparent.png",
     profileImageLight: "/assets/portfolio-profile-black.png",
     socials: {
       github: "https://github.com/vincebuladaco",
@@ -143,7 +143,9 @@ export const portfolioData = {
     {
       year: "2025 - Present",
       title: "Advanced Systems Engineer",
+      icon: Server,
       description: "Focusing on complex integrations and interactive platforms.",
+      image: "/assets/fish-cage.jpg",
       achievements: [
         "Built AquaCare, an IoT Water Quality Monitoring System with real-time sensors and dashboard analytics.",
         "Developed Kwentong Interaktibo, an interactive storytelling platform for educators with a robust content editing system.",
@@ -153,7 +155,9 @@ export const portfolioData = {
     {
       year: "2024",
       title: "AI & Automation Developer",
+      icon: Cpu,
       description: "Delved into AI integration and real-time processing.",
+      image: "/assets/face-reco.jpg",
       achievements: [
         "Created a Facial Recognition Attendance System.",
         "Integrated computer vision for real-time automated logging.",
@@ -163,7 +167,9 @@ export const portfolioData = {
     {
       year: "2023",
       title: "Full-Stack Developer",
+      icon: Globe,
       description: "Mastered real-world business logic and inventory systems.",
+      image: "/assets/coffee-shop.jpg",
       achievements: [
         "Developed a comprehensive Coffee Shop POS System.",
         "Implemented deep sales tracking and inventory management features."
@@ -172,34 +178,155 @@ export const portfolioData = {
     {
       year: "2022",
       title: "BSIT Foundation & Systems Developer",
+      icon: Database,
       description: "Started BSIT journey and established core software engineering principles.",
+      image: "/assets/hospital-system.jpg",
       achievements: [
         "Built a full-scale Hospital Management System.",
         "Mastered advanced CRUD operations and database architecture."
       ]
     }
   ],
-  certifications: [
+  testimonials: [
     {
       id: 1,
-      title: "AWS Certified Solutions Architect",
-      issuer: "Amazon Web Services",
-      date: "2024",
-      image: "/assets/certificate-1.jpg"
+      name: "Marco Reyes",
+      role: "CTO",
+      company: "AquaTech Solutions",
+      initials: "MR",
+      quote: "Vince delivered our IoT monitoring system on time and exceeded every expectation. His ability to bridge hardware and software is truly exceptional. The real-time dashboard he built transformed how we manage our operations.",
+      rating: 5
     },
     {
       id: 2,
-      title: "Advanced React Patterns",
-      issuer: "Frontend Masters",
-      date: "2023",
-      image: "/assets/certificate-2.jpg"
+      name: "Sarah Chen",
+      role: "Product Manager",
+      company: "EduVerse Inc.",
+      initials: "SC",
+      quote: "Working with Vince on Kwentong Interaktibo was a game-changer for our platform. He understood the vision immediately and translated it into a polished, interactive experience that our educators love using daily.",
+      rating: 5
     },
     {
       id: 3,
-      title: "IoT Systems Engineering",
-      issuer: "Coursera",
-      date: "2023",
-      image: "/assets/certificate-3.jpg"
+      name: "James Oliveira",
+      role: "Operations Director",
+      company: "BrewCraft Co.",
+      initials: "JO",
+      quote: "The POS system Vince built for us handles everything — inventory, sales tracking, and reporting. It's robust, intuitive, and has significantly reduced our overhead. Highly recommend his work.",
+      rating: 5
+    },
+    {
+      id: 4,
+      name: "Dr. Amara Santos",
+      role: "Head of IT",
+      company: "MedConnect Hospital",
+      initials: "AS",
+      quote: "Vince engineered a hospital management system that streamlined our entire workflow. Patient records, staff management, and reporting are now seamless. His attention to data integrity is remarkable.",
+      rating: 5
+    },
+    {
+      id: 5,
+      name: "Ricardo Tan",
+      role: "Startup Founder",
+      company: "SecureID Labs",
+      initials: "RT",
+      quote: "The facial recognition attendance system Vince developed for us was incredibly accurate and fast. He has a deep understanding of AI integration and delivered a production-ready solution ahead of schedule.",
+      rating: 5
+    },
+    {
+      id: 6,
+      name: "Elena Vasquez",
+      role: "Engineering Lead",
+      company: "CloudScale PH",
+      initials: "EV",
+      quote: "I've worked with many developers, but Vince stands out for his architectural thinking. He doesn't just write code — he designs systems that scale. Our API performance improved 3x after his refactor.",
+      rating: 5
+    }
+  ],
+  certifications: [
+    {
+      id: 1,
+      title: "Advanced Seminar Series (Day 1)",
+      issuer: "DNSC",
+      date: "2024",
+      image: "/assets/certificates/Certificate of Completion - Day 1 Advanced Seminar Series.jpg"
+    },
+    {
+      id: 2,
+      title: "Advanced Seminar Series (Day 2)",
+      issuer: "DNSC",
+      date: "2024",
+      image: "/assets/certificates/Certificate of Completion - Day 2 Advanced Seminar Series.jpg"
+    },
+    {
+      id: 3,
+      title: "OJT Completion",
+      issuer: "DNSC",
+      date: "2024",
+      image: "/assets/certificates/Certificate of Completion - OJT.jpg"
+    },
+    {
+      id: 4,
+      title: "Capstone Project Exhibit",
+      issuer: "DNSC",
+      date: "2024",
+      image: "/assets/certificates/Certificate of Participation - Capstone Project Exhibit.png"
+    },
+    {
+      id: 5,
+      title: "Community Service Activity",
+      issuer: "DNSC",
+      date: "2024",
+      image: "/assets/certificates/Certificate of Participation - Community Service Activity DNSC premises.jpg"
+    },
+    {
+      id: 6,
+      title: "Hackathon Participation",
+      issuer: "DNSC",
+      date: "2024",
+      image: "/assets/certificates/Certificate of Participation - HACKATHON.jpeg"
+    },
+    {
+      id: 7,
+      title: "ICARI 2025 Participation",
+      issuer: "ICARI",
+      date: "2025",
+      image: "/assets/certificates/Certificate of Participation - ICARI 2025.jpg"
+    },
+    {
+      id: 8,
+      title: "Universitas TRILOGI",
+      issuer: "Universitas TRILOGI",
+      date: "2024",
+      image: "/assets/certificates/Certificate of Participation - Universitas TRILOGI.png"
+    },
+    {
+      id: 9,
+      title: "Presenter at ICARI 2025",
+      issuer: "ICARI",
+      date: "2025",
+      image: "/assets/certificates/Certificate of Recognition - as Presenters at ICARI 2025.jpg"
+    },
+    {
+      id: 10,
+      title: "Deployment Accomplishment",
+      issuer: "DNSC",
+      date: "2024",
+      image: "/assets/certificates/Deployment Accomplishment Certfiicate.png"
+    },
+    {
+      id: 11,
+      title: "Institute Awards Online Platform",
+      issuer: "DNSC",
+      date: "2024",
+      image: "/assets/certificates/Institute Awards Online Platform Certificate.jpg"
+    },
+    {
+      id: 12,
+      title: "Introduction to Packet Tracer",
+      issuer: "Cisco",
+      date: "2024",
+      image: "/assets/certificates/Introduction to Packet Tracer - Cisco.png"
     }
   ]
 };

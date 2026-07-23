@@ -1,33 +1,37 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { 
-  Mail, 
-  Phone, 
-  MapPin, 
-  MessageCircle, 
-  Send, 
-  CheckCircle2, 
-  FileText, 
-  ExternalLink 
+import { useRef, useState } from "react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+  CheckCircle2,
 } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
-function LinkedinIcon({ size = 24, className = "" }: { size?: number; className?: string }) {
+function FacebookIcon({ size = 20 }: { size?: number }) {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
+    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </svg>
+  );
+}
+
+function InstagramIcon({ size = 20 }: { size?: number }) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
+
+function LinkedinIcon({ size = 20 }: { size?: number }) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
       <rect width="4" height="12" x="2" y="9" />
       <circle cx="4" cy="4" r="2" />
@@ -35,239 +39,313 @@ function LinkedinIcon({ size = 24, className = "" }: { size?: number; className?
   );
 }
 
-function GithubIcon({ size = 24, className = "" }: { size?: number; className?: string }) {
+function GithubIcon({ size = 20 }: { size?: number }) {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
+    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.2c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
       <path d="M9 18c-4.51 2-5-2-7-2" />
     </svg>
   );
 }
 
+const contactMethods = [
+  {
+    icon: Mail,
+    label: "Email",
+    value: portfolioData.personal.email,
+    href: `mailto:${portfolioData.personal.email}`,
+  },
+  {
+    icon: Phone,
+    label: "Phone",
+    value: (portfolioData.personal as any).phone,
+    href: `tel:${(portfolioData.personal as any).phone}`,
+  },
+  {
+    icon: FacebookIcon,
+    label: "Facebook",
+    value: "Vince Buladaco",
+    href: "https://web.facebook.com/vi.n.ce.657493",
+  },
+  {
+    icon: InstagramIcon,
+    label: "Instagram",
+    value: "@its.vince08",
+    href: "https://www.instagram.com/its.vince08/",
+  },
+];
+
+const statusColors: Record<string, string> = {
+  available: "bg-emerald-500",
+  busy:      "bg-white/40",
+  limited:   "bg-white/60",
+};
+
+const inputClass =
+  "w-full bg-[#111] border border-white/10 rounded-xl px-5 py-3.5 text-white placeholder-white/25 focus:outline-none focus:ring-1 focus:ring-white/30 focus:border-white/25 transition-all duration-200 text-sm";
+
 export function Contact() {
-  const [formState, setFormState] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: ""
-  });
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const isInView   = useInView(sectionRef, { once: true, margin: "-80px" });
+
+  const [formState, setFormState] = useState({ name: "", email: "", subject: "", message: "", botcheck: false });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
+  const [isSuccess,    setIsSuccess]    = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Honeypot check for spam bots
+    if (formState.botcheck) {
+      return; 
+    }
+
+    // Client-side Rate Limit check
+    const currentMonth = new Date().getMonth();
+    const storedData = localStorage.getItem("contactFormLimit");
+    let limitData = storedData ? JSON.parse(storedData) : { month: currentMonth, count: 0 };
+    
+    if (limitData.month !== currentMonth) {
+      limitData = { month: currentMonth, count: 0 };
+    }
+    
+    if (limitData.count >= 100) {
+      alert("System protection: You have reached the maximum allowed messages. Please email me directly.");
+      return;
+    }
+
     setIsSubmitting(true);
     
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    setIsSubmitting(false);
-    setIsSuccess(true);
-    setFormState({ name: "", email: "", subject: "", message: "" });
-    
-    setTimeout(() => setIsSuccess(false), 5000);
-  };
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "82c0d72d-0a64-4a3f-87e4-49d93f603ce7",
+          name: formState.name,
+          email: formState.email,
+          subject: formState.subject,
+          message: formState.message,
+          from_name: "Portfolio Contact Form",
+        }),
+      });
 
-  const contactMethods = [
-    {
-      icon: Mail,
-      label: "Email",
-      value: portfolioData.personal.email,
-      href: `mailto:${portfolioData.personal.email}`,
-      color: "text-blue-500",
-      bg: "bg-blue-500/10"
-    },
-    {
-      icon: Phone,
-      label: "Phone",
-      value: (portfolioData.personal as any).phone,
-      href: `tel:${(portfolioData.personal as any).phone}`,
-      color: "text-green-500",
-      bg: "bg-green-500/10"
-    },
-    {
-      icon: MessageCircle,
-      label: "WhatsApp",
-      value: "Direct Chat",
-      href: portfolioData.personal.socials.whatsapp,
-      color: "text-emerald-500",
-      bg: "bg-emerald-500/10"
+      const result = await response.json();
+      if (result.success) {
+        // Increment the sent count in localStorage
+        limitData.count += 1;
+        localStorage.setItem("contactFormLimit", JSON.stringify(limitData));
+        
+        setIsSuccess(true);
+        setFormState({ name: "", email: "", subject: "", message: "", botcheck: false });
+        setTimeout(() => setIsSuccess(false), 5500);
+      } else {
+        alert("Something went wrong while sending your message. Please try again later.");
+      }
+    } catch (error) {
+      alert("Network error. Please check your connection and try again.");
+    } finally {
+      setIsSubmitting(false);
     }
-  ];
-
-  const statusColors = {
-    available: "bg-green-500",
-    busy: "bg-red-500",
-    limited: "bg-yellow-500"
   };
 
   return (
-    <section id="contact" className="py-32 relative bg-white dark:bg-black transition-colors duration-500">
-      <div className="container mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-16">
-          
-          {/* Left Side: Info & Hire Me */}
-          <div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="mb-12"
-            >
-              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-xs font-bold uppercase tracking-wider mb-6">
-                <span className={`w-2 h-2 rounded-full animate-pulse ${statusColors[(portfolioData.personal as any).status as keyof typeof statusColors]}`} />
-                <span>{(portfolioData.personal as any).availability}</span>
-              </div>
-              
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900 dark:text-white">
-                Let's Build Something <span className="text-blue-600 dark:text-blue-500">Exceptional</span>.
-              </h2>
-              <p className="text-xl text-gray-600 dark:text-gray-400 max-w-xl leading-relaxed">
-                Whether you have a specific project in mind or just want to explore how we can work together, I'm always open to new opportunities.
-              </p>
-            </motion.div>
+    <section
+      id="contact"
+      ref={sectionRef}
+      className="py-32 relative bg-transparent overflow-hidden"
+    >
+      {/* Ambient glow */}
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[40rem] h-[20rem] bg-white/[0.025] rounded-full blur-[120px] pointer-events-none" />
 
-            {/* Quick Contact Cards */}
-            <div className="grid sm:grid-cols-2 gap-4 mb-12">
-              {contactMethods.map((method, index) => (
+      <div className="container mx-auto px-6 relative z-10">
+
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="text-center mb-16 max-w-3xl mx-auto"
+        >
+          <div className="section-label mx-auto mb-6">
+            <span
+              className={`w-2 h-2 rounded-full animate-pulse ${
+                statusColors[(portfolioData.personal as any).status] ?? "bg-white"
+              }`}
+            />
+            {(portfolioData.personal as any).availability}
+          </div>
+
+          <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tighter text-white mb-5">
+            Let&apos;s Build Something{" "}
+            <span className="text-gradient-mono">Exceptional</span>
+          </h2>
+          <p className="text-[#C6BCAF] text-lg leading-relaxed">
+            Whether you have a specific project in mind or just want to explore
+            how we can work together, I&apos;m always open to new opportunities.
+          </p>
+        </motion.div>
+
+        {/* Columns */}
+        <div className="grid lg:grid-cols-2 gap-14 items-start">
+
+          {/* ── Left — Contact Cards + Socials ─── */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.85, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="grid sm:grid-cols-2 gap-4 mb-10">
+              {contactMethods.map((method) => (
                 <motion.a
                   key={method.label}
                   href={method.href}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="group p-6 rounded-2xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 hover:border-blue-500 dark:hover:border-blue-500 transition-all duration-300"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ y: -4 }}
+                  transition={{ duration: 0.25 }}
+                  className="group glass-card-solid p-6 rounded-2xl border border-white/[0.06] hover:border-white/[0.18] transition-all duration-300"
                 >
-                  <div className={`w-12 h-12 rounded-xl ${method.bg} ${method.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
-                    <method.icon size={24} />
+                  <div className="w-10 h-10 rounded-xl bg-white/6 border border-white/10 text-white flex items-center justify-center mb-4 group-hover:bg-white group-hover:text-black transition-all duration-300">
+                    <method.icon size={18} />
                   </div>
-                  <h3 className="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-1">{method.label}</h3>
-                  <p className="text-gray-900 dark:text-white font-semibold truncate">{method.value}</p>
+                  <h3 className="text-[0.65rem] font-bold text-[#C6BCAF] uppercase tracking-[0.2em] mb-1">
+                    {method.label}
+                  </h3>
+                  <p className="text-white text-sm font-semibold truncate">
+                    {method.value}
+                  </p>
                 </motion.a>
               ))}
-              
-              {/* Hire Me / Resume Card */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.3 }}
-                className="p-6 rounded-2xl bg-blue-600 text-white shadow-xl shadow-blue-600/20 flex flex-col justify-between"
-              >
-                <div>
-                  <h3 className="text-sm font-bold opacity-80 uppercase tracking-widest mb-1">Professional CV</h3>
-                  <p className="font-semibold mb-4">View my full career path</p>
-                </div>
-                <button className="flex items-center justify-center space-x-2 bg-white text-blue-600 px-4 py-2 rounded-lg font-bold hover:bg-gray-100 transition-colors">
-                  <FileText size={18} />
-                  <span>Download CV</span>
-                </button>
-              </motion.div>
             </div>
 
-            {/* Social Links */}
-            <div className="flex items-center gap-6">
-              <a href={portfolioData.personal.socials.linkedin} className="text-gray-400 hover:text-blue-500 transition-colors">
-                <LinkedinIcon size={24} />
-              </a>
-              <a href={portfolioData.personal.socials.github} className="text-gray-400 hover:text-white transition-colors">
-                <GithubIcon size={24} />
-              </a>
-              <div className="h-8 w-px bg-gray-200 dark:bg-white/10 mx-2" />
-              <div className="flex flex-col">
-                <span className="text-[10px] uppercase tracking-[0.2em] text-gray-500 dark:text-gray-500 font-bold mb-1">Location</span>
-                <span className="text-sm font-bold text-gray-700 dark:text-gray-300 flex items-center gap-1">
-                  <MapPin size={14} className="text-blue-500" />
+            {/* Social Links + Location */}
+            <div className="flex items-center gap-6 pt-4">
+              {[
+                { href: portfolioData.personal.socials.linkedin, Icon: LinkedinIcon },
+                { href: portfolioData.personal.socials.github,   Icon: GithubIcon  },
+              ].map(({ href, Icon }) => (
+                <motion.a
+                  key={href}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.15 }}
+                  className="text-white/35 hover:text-white transition-colors"
+                >
+                  <Icon size={22} />
+                </motion.a>
+              ))}
+
+              <div className="h-6 w-px bg-white/10 mx-2" />
+
+              <div>
+                <p className="text-[0.6rem] uppercase tracking-[0.2em] text-white/30 font-bold mb-0.5">
+                  Location
+                </p>
+                <p className="text-sm font-semibold text-white flex items-center gap-1.5">
+                  <MapPin size={12} className="text-white/50" />
                   {portfolioData.personal.location}
-                </span>
+                </p>
               </div>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Right Side: Contact Form */}
+          {/* ── Right — Contact Form ───────────── */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            initial={{ opacity: 0, x: 30 }}
+            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.85, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
             className="relative"
           >
-            <div className="bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 p-8 md:p-10 rounded-3xl shadow-2xl dark:shadow-none backdrop-blur-xl">
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-6">
+            <div className="glass-card-solid p-8 md:p-10 rounded-3xl border border-white/[0.07] shadow-[0_24px_60px_rgba(32, 28, 25,0.5)]">
+              <form onSubmit={handleSubmit} className="space-y-5">
+                {/* Honeypot Spam Protection (Hidden from real users, stops bots) */}
+                <input 
+                  type="checkbox" 
+                  name="botcheck" 
+                  className="hidden" 
+                  style={{ display: 'none' }} 
+                  checked={formState.botcheck}
+                  onChange={(e) => setFormState({...formState, botcheck: e.target.checked})}
+                />
+
+                <div className="grid md:grid-cols-2 gap-5">
                   <div className="space-y-2">
-                    <label className="text-sm font-bold text-gray-700 dark:text-gray-300 ml-1">Full Name</label>
+                    <label className="text-[0.7rem] font-bold text-[#C6BCAF] uppercase tracking-[0.15em]">
+                      Full Name
+                    </label>
                     <input
                       required
                       type="text"
                       placeholder="John Doe"
                       value={formState.name}
                       onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                      className="w-full bg-gray-50 dark:bg-black/20 border border-gray-200 dark:border-white/10 rounded-xl px-5 py-3.5 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all dark:text-white"
+                      className={inputClass}
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-sm font-bold text-gray-700 dark:text-gray-300 ml-1">Email Address</label>
+                    <label className="text-[0.7rem] font-bold text-[#C6BCAF] uppercase tracking-[0.15em]">
+                      Email Address
+                    </label>
                     <input
                       required
                       type="email"
                       placeholder="john@example.com"
                       value={formState.email}
                       onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                      className="w-full bg-gray-50 dark:bg-black/20 border border-gray-200 dark:border-white/10 rounded-xl px-5 py-3.5 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all dark:text-white"
+                      className={inputClass}
                     />
                   </div>
                 </div>
-                
+
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-gray-700 dark:text-gray-300 ml-1">Subject</label>
+                  <label className="text-[0.7rem] font-bold text-[#C6BCAF] uppercase tracking-[0.15em]">
+                    Subject
+                  </label>
                   <input
                     required
                     type="text"
                     placeholder="Project Inquiry"
                     value={formState.subject}
                     onChange={(e) => setFormState({ ...formState, subject: e.target.value })}
-                    className="w-full bg-gray-50 dark:bg-black/20 border border-gray-200 dark:border-white/10 rounded-xl px-5 py-3.5 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all dark:text-white"
+                    className={inputClass}
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-gray-700 dark:text-gray-300 ml-1">Your Message</label>
+                  <label className="text-[0.7rem] font-bold text-[#C6BCAF] uppercase tracking-[0.15em]">
+                    Your Message
+                  </label>
                   <textarea
                     required
                     rows={4}
                     placeholder="Tell me about your project..."
                     value={formState.message}
                     onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                    className="w-full bg-gray-50 dark:bg-black/20 border border-gray-200 dark:border-white/10 rounded-xl px-5 py-3.5 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all dark:text-white resize-none"
+                    className={`${inputClass} resize-none`}
                   />
                 </div>
 
-                <button
+                <motion.button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-gray-900 dark:bg-white text-white dark:text-black font-bold py-4 rounded-xl flex items-center justify-center space-x-2 hover:bg-gray-800 dark:hover:bg-gray-100 transition-all active:scale-95 disabled:opacity-50"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="w-full bg-white text-black font-bold py-4 rounded-xl flex items-center justify-center gap-2.5 hover:bg-[#C39173] transition-all disabled:opacity-50 cursor-pointer text-sm uppercase tracking-wider shadow-[0_0_30px_rgba(231, 227, 218,0.08)]"
                 >
                   {isSubmitting ? (
-                    <div className="w-6 h-6 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                    <div className="w-5 h-5 border-2 border-black border-t-transparent rounded-full animate-spin" />
                   ) : (
                     <>
                       <span>Send Message</span>
-                      <Send size={18} />
+                      <Send size={16} />
                     </>
                   )}
-                </button>
+                </motion.button>
               </form>
 
               <AnimatePresence>
@@ -276,21 +354,26 @@ export function Contact() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    className="absolute inset-0 flex items-center justify-center bg-white/90 dark:bg-black/90 backdrop-blur-sm rounded-3xl"
+                    className="absolute inset-0 flex items-center justify-center bg-[#776A61]/95 backdrop-blur-md rounded-3xl"
                   >
                     <div className="text-center p-8">
-                      <div className="w-16 h-16 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <CheckCircle2 size={32} />
+                      <div className="w-16 h-16 bg-white/10 border border-white/20 rounded-full flex items-center justify-center mx-auto mb-5">
+                        <CheckCircle2 size={28} className="text-white" />
                       </div>
-                      <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Message Sent!</h3>
-                      <p className="text-gray-600 dark:text-gray-400">Thank you for reaching out. I'll get back to you shortly 🚀</p>
+                      <h3 className="font-display text-2xl font-bold text-white mb-2">
+                        Message Sent!
+                      </h3>
+                      <p className="text-[#C6BCAF] text-sm leading-relaxed">
+                        Thank you for reaching out.
+                        <br />
+                        I&apos;ll get back to you shortly 🚀
+                      </p>
                     </div>
                   </motion.div>
                 )}
               </AnimatePresence>
             </div>
           </motion.div>
-
         </div>
       </div>
     </section>
