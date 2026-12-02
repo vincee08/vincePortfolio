@@ -1,186 +1,121 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
-import Link from "next/link";
-import Image from "next/image";
-import { cn } from "@/lib/utils";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import { useTheme } from "next-themes";
 
-const navLinks = [
-  { name: "About",        href: "#about"         },
-  { name: "Projects",     href: "#projects"       },
-  { name: "Journey",      href: "#journey"        },
-  { name: "Testimonials", href: "#testimonials"   },
-  { name: "Contact",      href: "#contact"        },
+const navigationLinks = [
+  { label: "Work", id: "projects" },
+  { label: "Services", id: "services" },
+  { label: "About", id: "about" },
+  { label: "Tech stack", id: "tech-stack" },
+  { label: "Journey", id: "journey" },
+  { label: "Credentials", id: "certifications" },
 ];
 
-export function Navbar() {
-  const [isScrolled,      setIsScrolled]      = useState(false);
-  const [isHidden,        setIsHidden]        = useState(false);
-  const [mobileMenuOpen,  setMobileMenuOpen]  = useState(false);
-  const [activeSection,   setActiveSection]   = useState("");
-  const [lastScrollY,     setLastScrollY]     = useState(0);
+export function Navbar({ name }: { name: string }) {
+  const { setTheme } = useTheme();
+  const [activeSection, setActiveSection] = useState("");
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const themeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const y = window.scrollY;
+    const header = headerRef.current;
+    if (!header) return;
 
-      // Keep navbar visible at all times when scrolling
-      setIsHidden(false);
-      setLastScrollY(y);
-      setIsScrolled(y > 50);
+    const sections = document.querySelectorAll<HTMLElement>("main > section[id]");
+    let observer: IntersectionObserver;
+    const observeSections = () => {
+      observer?.disconnect();
+      const readingLine = Math.min(window.innerHeight - 2, header.offsetHeight + 24);
+      observer = new IntersectionObserver((entries) => {
+        const current = entries.find((entry) => entry.isIntersecting);
+        if (current) setActiveSection(current.target.id);
+      }, { rootMargin: `-${readingLine}px 0px -${window.innerHeight - readingLine - 1}px 0px` });
+      sections.forEach((section) => observer.observe(section));
+    };
 
-      // Active section detection
-      const sections = navLinks.map((l) => l.href.replace("#", ""));
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i]);
-        if (el && el.getBoundingClientRect().top <= 160) {
-          setActiveSection(sections[i]);
-          break;
-        }
+    const updateScrolled = () => setIsScrolled(window.scrollY > 16);
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const closeForDesktop = () => {
+      if (desktop.matches && dialogRef.current?.open) {
+        dialogRef.current.close();
+        themeRef.current?.focus();
       }
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
+    updateScrolled();
+    observeSections();
+    window.addEventListener("scroll", updateScrolled, { passive: true });
+    window.addEventListener("resize", observeSections);
+    desktop.addEventListener("change", closeForDesktop);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", updateScrolled);
+      window.removeEventListener("resize", observeSections);
+      desktop.removeEventListener("change", closeForDesktop);
+    };
+  }, []);
+
+  const navigationItems = navigationLinks.map(({ label, id }) => (
+    <li key={id}>
+      <a href={"#" + id} aria-current={activeSection === id ? "location" : undefined}>
+        {label}
+      </a>
+    </li>
+  ));
+  const contactAction = (
+    <a className="button button-primary" href="#contact" aria-current={activeSection === "contact" ? "location" : undefined}>
+      Let&apos;s talk <ArrowUpRight aria-hidden="true" size={16} />
+    </a>
+  );
 
   return (
-    <motion.header
-      initial={{ y: -100, opacity: 0 }}
-      animate={{
-        y:       isHidden && !mobileMenuOpen ? -100 : 0,
-        opacity: isHidden && !mobileMenuOpen ? 0    : 1,
-      }}
-      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        isScrolled
-          ? "py-3 bg-black/80 backdrop-blur-xl border-b border-white/[0.06] shadow-[0_1px_24px_rgba(32, 28, 25,0.6)]"
-          : "py-6 bg-transparent"
-      )}
-    >
-      <div className="container mx-auto px-6 flex items-center justify-between">
-        <Link href="/" className="relative z-10 text-xl font-bold font-display tracking-tight text-white hover:text-[#C39173] transition-colors">
-          vnc.dev
-        </Link>
-
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center space-x-7">
-          {navLinks.map((link, index) => {
-            const isActive = activeSection === link.href.replace("#", "");
-            return (
-              <motion.div
-                key={link.name}
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.08 + index * 0.05 }}
-                className="relative"
-              >
-                <Link
-                  href={link.href}
-                  className={cn(
-                    "text-[0.72rem] uppercase tracking-[0.16em] font-semibold transition-colors duration-200",
-                    isActive
-                      ? "text-white"
-                      : "text-[#C6BCAF] hover:text-white"
-                  )}
-                >
-                  {link.name}
-                </Link>
-                {isActive && (
-                  <motion.div
-                    layoutId="activeNavLine"
-                    className="absolute -bottom-1 left-0 right-0 h-px bg-white"
-                    transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
-                  />
-                )}
-              </motion.div>
-            );
-          })}
-
-          <motion.a
-            href="#contact"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-            className="px-5 py-2 bg-white text-black text-[0.72rem] font-bold rounded-full uppercase tracking-[0.12em] hover:bg-[#C39173] transition-colors shadow-[0_0_24px_rgba(231, 227, 218,0.08)]"
-          >
-            Hire Me
-          </motion.a>
+    <header className="site-header" data-scrolled={isScrolled} ref={headerRef}>
+      <a href="#main-content" className="site-skip-link">Skip to main content</a>
+      <div className="site-container header-inner">
+        <a href="#top" className="site-wordmark">{name}</a>
+        <nav className="desktop-navigation" aria-label="Primary navigation">
+          <ul>{navigationItems}</ul>
         </nav>
-
-        {/* Mobile Toggle */}
-        <button
-          className="md:hidden text-white p-2 relative z-10"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle Menu"
-        >
-          <AnimatePresence mode="wait">
-            {mobileMenuOpen ? (
-              <motion.div
-                key="close"
-                initial={{ rotate: -90, opacity: 0 }}
-                animate={{ rotate: 0,   opacity: 1 }}
-                exit={{   rotate:  90,  opacity: 0 }}
-                transition={{ duration: 0.2 }}
-              >
-                <X size={22} />
-              </motion.div>
-            ) : (
-              <motion.div
-                key="open"
-                initial={{ rotate: 90,  opacity: 0 }}
-                animate={{ rotate: 0,   opacity: 1 }}
-                exit={{   rotate: -90,  opacity: 0 }}
-                transition={{ duration: 0.2 }}
-              >
-                <Menu size={22} />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </button>
+        <div className="header-actions">
+          <div className="desktop-contact">{contactAction}</div>
+          <button ref={themeRef} type="button" className="icon-button theme-toggle" onClick={() => setTheme(document.documentElement.classList.contains("dark") ? "light" : "dark")}>
+            <span className="sun sr-only">Switch to light theme</span>
+            <span className="moon sr-only">Switch to dark theme</span>
+            <Sun aria-hidden="true" className="sun" size={20} />
+            <Moon aria-hidden="true" className="moon" size={20} />
+          </button>
+          <button type="button" className="icon-button mobile-menu-trigger" aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-haspopup="dialog" aria-label="Open navigation menu" onClick={(event) => {
+            event.currentTarget.focus({ preventScroll: true });
+            dialogRef.current?.showModal();
+            setMenuOpen(true);
+          }}>
+            <Menu aria-hidden="true" size={20} />
+          </button>
+        </div>
       </div>
-
-      {/* Mobile Nav */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -16 }}
-            animate={{ opacity: 1,  y: 0   }}
-            exit={{    opacity: 0,  y: -16  }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute top-full left-0 right-0 bg-black/95 backdrop-blur-2xl border-b border-white/[0.06] px-6 py-8 flex flex-col space-y-5 md:hidden"
-          >
-            {navLinks.map((link, index) => (
-              <motion.div
-                key={link.name}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1,  x: 0   }}
-                transition={{ delay: index * 0.04 }}
-              >
-                <Link
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="text-lg font-semibold text-[#C6BCAF] hover:text-white transition-colors"
-                >
-                  {link.name}
-                </Link>
-              </motion.div>
-            ))}
-            <motion.a
-              href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1,  y: 0  }}
-              transition={{ delay: 0.28 }}
-              className="w-full py-4 text-center bg-white text-black font-bold rounded-xl hover:bg-[#C39173] transition-colors text-sm uppercase tracking-wider"
-            >
-              Let's Work Together
-            </motion.a>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+      <dialog id="mobile-navigation" className="mobile-navigation" ref={dialogRef} aria-labelledby="mobile-navigation-title" onClose={() => setMenuOpen(false)}>
+        <div className="mobile-navigation-head">
+          <h2 id="mobile-navigation-title">Navigation</h2>
+          <button type="button" className="icon-button" aria-label="Close navigation menu" onClick={() => dialogRef.current?.close()}>
+            <X aria-hidden="true" size={20} />
+          </button>
+        </div>
+        <nav aria-label="Primary navigation" onClick={(event) => {
+          if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey &&
+            event.target instanceof Element && event.target.closest("a[href]")) {
+            dialogRef.current?.close();
+          }
+        }}>
+          <ul>{navigationItems}</ul>
+          {contactAction}
+        </nav>
+      </dialog>
+    </header>
   );
 }

@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import type { portfolioData } from "@/data/portfolio";
 
-export function JourneyWheel({ journey }: { journey: any[] }) {
+export function JourneyWheel({ journey }: { journey: (typeof portfolioData.journey)[number][] }) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const activeItem = journey[activeIndex];
 
   const handleNext = () => {
     setActiveIndex((prev) => (prev + 1) % journey.length);

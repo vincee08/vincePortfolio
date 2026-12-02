@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { portfolioData } from "@/data/portfolio";
 
 // Sub-component to render the specific charts based on index
-function CardContent({ service, index }: { service: any; index: number }) {
+function CardContent({ service, index }: { service: (typeof portfolioData.services)[number]; index: number }) {
   return (
     <>
       <div className="relative z-10">

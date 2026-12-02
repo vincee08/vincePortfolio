@@ -1,72 +1,67 @@
-"use client";
-
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import Image from "next/image";
+import { Network, Radio, type LucideIcon } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
-import { Cpu, Server } from "lucide-react";
-import { OrbitalTechStack } from "@/components/ui/OrbitalTechStack";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20, scale: 0.95 },
-  show:   {
-    opacity: 1, y: 0, scale: 1,
-    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] as const },
-  },
-};
+type Technology = (typeof portfolioData.techStack)[keyof typeof portfolioData.techStack][number];
 
-const stagger = {
-  hidden: {},
-  show:   { transition: { staggerChildren: 0.055, delayChildren: 0.05 } },
-};
+const technologyMarks = {
+  React: "react",
+  "Next.js": "nextjs",
+  "Tailwind CSS": "tailwindcss",
+  "Framer Motion": "framermotion",
+  TypeScript: "typescript",
+  "Node.js": "nodejs",
+  PHP: "php",
+  Express: "express",
+  "REST APIs": Network,
+  Python: "python",
+  MySQL: "mysql",
+  PostgreSQL: "postgresql",
+  MongoDB: "mongodb",
+  Git: "git",
+  Docker: "docker",
+  AWS: "amazonwebservices",
+  "IoT Sensors": Radio,
+  Linux: "linux",
+} satisfies Record<Technology, string | LucideIcon>;
 
-// Map tech name to Devicon URL paths
-const getTechLogo = (tech: string) => {
-  const map: Record<string, string> = {
-    "React": "react/react-original.svg",
-    "Next.js": "nextjs/nextjs-original.svg",
-    "Tailwind CSS": "tailwindcss/tailwindcss-original.svg",
-    "Framer Motion": "framermotion/framermotion-original.svg",
-    "TypeScript": "typescript/typescript-original.svg",
-    "Node.js": "nodejs/nodejs-original.svg",
-    "PHP": "php/php-original.svg",
-    "Express": "express/express-original.svg",
-    "Python": "python/python-original.svg",
-    "MySQL": "mysql/mysql-original.svg",
-    "PostgreSQL": "postgresql/postgresql-original.svg",
-    "MongoDB": "mongodb/mongodb-original.svg",
-    "Git": "git/git-original.svg",
-    "Docker": "docker/docker-original.svg",
-    "AWS": "amazonwebservices/amazonwebservices-original-wordmark.svg",
-    "Linux": "linux/linux-original.svg",
-  };
+const monochromeMarks = new Set<Technology>(["Next.js", "Framer Motion", "Express", "MySQL", "AWS", "Linux"]);
 
-  if (map[tech]) {
-    return `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${map[tech]}`;
-  }
-  return null;
-};
-
-// Fallback Lucide icons for concepts
-const getFallbackIcon = (tech: string) => {
-  if (tech === "REST APIs") return Server;
-  if (tech === "IoT Sensors") return Cpu;
-  return null;
-};
+const groups = [
+  { label: "Frontend", items: portfolioData.techStack.frontend },
+  { label: "Backend", items: portfolioData.techStack.backend },
+  { label: "Databases", items: portfolioData.techStack.database },
+  { label: "Tools", items: portfolioData.techStack.tools },
+];
 
 export function TechStack() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const isInView   = useInView(sectionRef, { once: true, margin: "-60px" });
-
   return (
-    <section
-      ref={sectionRef}
-      className="py-12 -mt-20 relative bg-transparent"
-    >
-      <div className="container mx-auto px-6">
-
-
-        <div className="w-full flex justify-center">
-          <OrbitalTechStack />
+    <section id="tech-stack" className="section section-alt section-compact" aria-labelledby="tech-heading" tabIndex={-1}>
+      <div className="site-container">
+        <div className="section-head">
+          <h2 id="tech-heading" className="section-title">Tech stack</h2>
+        </div>
+        <div className="tech-grid">
+          {groups.map((group) => (
+            <div className="tech-card" key={group.label}>
+              <h3>{group.label}</h3>
+              <ul className="tech-list">
+                {group.items.map((item) => {
+                  const Mark = technologyMarks[item];
+                  return (
+                    <li key={item}>
+                      {typeof Mark === "string" ? (
+                        <Image className="tech-mark" data-monochrome={monochromeMarks.has(item) || undefined} src={`/assets/tech/${Mark}.svg`} alt="" width={24} height={24} />
+                      ) : (
+                        <Mark className="tech-mark" aria-hidden="true" size={24} />
+                      )}
+                      <span>{item}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
     </section>

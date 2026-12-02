@@ -1,5 +1,5 @@
 import {
-  Code2,
+  BookOpen,
   Cpu,
   Database,
   Globe,
@@ -18,12 +18,14 @@ export const portfolioData = {
     location: "Davao City, Philippines",
     availability: "Available for new projects",
     status: "available", // available, busy, limited
-    profileImage: "/assets/portfolio-profile-black-transparent.png",
-    profileImageLight: "/assets/portfolio-profile-black.png",
+    profileImage: "/assets/hero-portrait.webp",
+    profileImageLight: "/assets/hero-portrait.webp",
     socials: {
-      github: "https://github.com/vincebuladaco",
+      github: "https://github.com/vincee08",
       linkedin: "https://linkedin.com/in/vincebuladaco",
       whatsapp: "https://wa.me/639368115868",
+      facebook: "https://web.facebook.com/vi.n.ce.657493",
+      instagram: "https://www.instagram.com/its.vince08/",
     }
   },
   about: {
@@ -32,28 +34,57 @@ export const portfolioData = {
   services: [
     {
       id: "web-dev",
-      title: "Full-Stack Web Development",
-      description: "End-to-end development of scalable, high-conversion web applications using modern frameworks like React, Next.js, and Node.js.",
+      title: "Premium Websites",
+      description: "Polished, high-performing business websites designed to establish trust, communicate value clearly, and turn interest into action.",
       icon: Globe,
     },
     {
       id: "ai-solutions",
-      title: "AI & Automation Solutions",
-      description: "Integrating intelligent features like facial recognition and automated workflows to reduce manual overhead and improve accuracy.",
+      title: "Personal Portfolios",
+      description: "Credibility-first portfolios for professionals and creatives who need their experience, capabilities, and best work to stand apart.",
       icon: Cpu,
     },
     {
       id: "iot",
-      title: "IoT Systems Engineering",
-      description: "Connecting hardware to the cloud. Designing real-time monitoring dashboards for sensor networks and physical devices.",
+      title: "Digital Experiences",
+      description: "Thoughtful interfaces and interactive products that make complex information easier to understand, navigate, and use.",
       icon: Wifi,
     },
     {
       id: "system-architecture",
-      title: "Backend & API Architecture",
-      description: "Building resilient, secure REST and GraphQL APIs using Node.js and PHP. Database design and optimization for complex systems.",
+      title: "Practical Technology Solutions",
+      description: "Purpose-built systems spanning automation, AI, IoT, APIs, and data workflows—engineered around real operational problems.",
       icon: Server,
     }
+  ],
+  caseStudies: [
+    {
+      id: "aquacare",
+      title: "AquaCare",
+      category: "IoT monitoring · Aquaculture",
+      statement: "Water conditions can change faster than manual checks can surface them. AquaCare brings pH, dissolved oxygen, temperature, and salinity into one real-time monitoring workflow with alerts and reporting.",
+      capabilities: ["Sensor integration", "Real-time dashboards", "Automated reporting"],
+      image: "/assets/aquacare.jpg",
+      imageAlt: "Blue AquaCare water quality monitor with sensor cables connected",
+    },
+    {
+      id: "almiraprints",
+      title: "AlmiraPrints",
+      category: "Print services · Customer experience",
+      statement: "Custom print requests can become fragmented across messages, specifications, and revisions. AlmiraPrints organizes discovery and inquiries into a clearer, more responsive customer journey.",
+      capabilities: ["Responsive interface", "Content architecture", "Inquiry workflow"],
+      image: "/assets/almira_prints.jpg",
+      imageAlt: "AlmiraPrints homepage showing custom printing services and a quote request button",
+    },
+    {
+      id: "institute-awards",
+      title: "Institute Awards Online Platform",
+      category: "Institutional platform · Workflow systems",
+      statement: "Recognition workflows become difficult to coordinate when nominations, records, and award information are scattered. The platform brings that work into one purpose-built online system.",
+      capabilities: ["Platform development", "Workflow design", "Data management"],
+      image: "/assets/institute_awards_online_platform.jpg",
+      imageAlt: "Institute Awards Online Platform homepage with an illustration of graduates and a Browse Achievements button",
+    },
   ],
   projects: [
     {
@@ -61,7 +92,8 @@ export const portfolioData = {
       title: "AquaCare",
       subtitle: "IoT-Based Water Quality Monitoring System",
       description: "A comprehensive hardware-software solution tracking pH, DO, temperature, and salinity. Features a real-time dashboard, automated alerting, and complex data reporting via PHP and custom APIs.",
-      image: "/assets/fish-cage.jpg",
+      image: "/assets/aquacare.jpg",
+      imageAlt: "Blue AquaCare water quality monitor with sensor cables connected",
       tags: ["PHP", "MySQL", "Chart.js", "IoT", "C++", "Hardware Integration"],
       highlights: [
         "Real-time sensor data visualization",
@@ -78,6 +110,7 @@ export const portfolioData = {
       subtitle: "Interactive Story Builder for Educators",
       description: "A creative platform allowing teachers to build, edit, and publish interactive, choice-based stories for students with branching logic.",
       image: "/assets/kwentong-interaktibo.png",
+      imageAlt: "Kwentong Interaktibo login screen",
       tags: ["Next.js", "React", "Node.js", "Content Management"],
       highlights: [
         "Visual content creation and editing",
@@ -93,6 +126,7 @@ export const portfolioData = {
       subtitle: "Facial Recognition Attendance System",
       description: "An AI-powered attendance logging platform that automates tracking and enhances security through real-time processing and facial detection.",
       image: "/assets/face-reco.jpg",
+      imageAlt: "Crowd with face detection boxes over several faces",
       tags: ["Python", "Computer Vision", "AI", "Real-time Processing"],
       highlights: [
         "High-accuracy face detection model",
@@ -108,6 +142,7 @@ export const portfolioData = {
       subtitle: "Point of Sale & Inventory Management",
       description: "A robust POS tailored for coffee shops, implementing real-world business logic, inventory tracking, and order management.",
       image: "/assets/coffee-shop.jpg",
+      imageAlt: "Illuminated coffee shop storefront at night",
       tags: ["Web Technologies", "Database Management", "Business Logic"],
       highlights: [
         "Sales tracking and analytics",
@@ -123,6 +158,7 @@ export const portfolioData = {
       subtitle: "Enterprise CRUD System",
       description: "A centralized platform managing patient, staff, and medical records through comprehensive database design and system logic.",
       image: "/assets/hospital-system.jpg",
+      imageAlt: "Hospital staff working at a nurses station",
       tags: ["PHP/Node.js", "SQL", "System Logic", "CRUD"],
       highlights: [
         "Complex CRUD operations",
@@ -138,19 +174,28 @@ export const portfolioData = {
     backend: ["Node.js", "PHP", "Express", "REST APIs", "Python"],
     database: ["MySQL", "PostgreSQL", "MongoDB"],
     tools: ["Git", "Docker", "AWS", "IoT Sensors", "Linux"]
-  },
+  } as const,
   journey: [
     {
-      year: "2025 - Present",
+      year: "2026–Present",
+      title: "IT Instructor",
+      icon: BookOpen,
+      description: null,
+      achievements: [],
+      projectIds: [],
+    },
+    {
+      year: "2025–Present",
       title: "Advanced Systems Engineer",
       icon: Server,
       description: "Focusing on complex integrations and interactive platforms.",
-      image: "/assets/fish-cage.jpg",
+      image: "/assets/aquacare.jpg",
       achievements: [
         "Built AquaCare, an IoT Water Quality Monitoring System with real-time sensors and dashboard analytics.",
         "Developed Kwentong Interaktibo, an interactive storytelling platform for educators with a robust content editing system.",
         "Engineered custom JSON APIs and PHP backends."
-      ]
+      ],
+      projectIds: ["aquacare", "kwentong-interaktibo"],
     },
     {
       year: "2024",
@@ -162,7 +207,8 @@ export const portfolioData = {
         "Created a Facial Recognition Attendance System.",
         "Integrated computer vision for real-time automated logging.",
         "Focused on reducing manual overhead through automation."
-      ]
+      ],
+      projectIds: ["facial-attendance"],
     },
     {
       year: "2023",
@@ -173,7 +219,8 @@ export const portfolioData = {
       achievements: [
         "Developed a comprehensive Coffee Shop POS System.",
         "Implemented deep sales tracking and inventory management features."
-      ]
+      ],
+      projectIds: ["coffee-pos"],
     },
     {
       year: "2022",
@@ -184,63 +231,8 @@ export const portfolioData = {
       achievements: [
         "Built a full-scale Hospital Management System.",
         "Mastered advanced CRUD operations and database architecture."
-      ]
-    }
-  ],
-  testimonials: [
-    {
-      id: 1,
-      name: "Marco Reyes",
-      role: "CTO",
-      company: "AquaTech Solutions",
-      initials: "MR",
-      quote: "Vince delivered our IoT monitoring system on time and exceeded every expectation. His ability to bridge hardware and software is truly exceptional. The real-time dashboard he built transformed how we manage our operations.",
-      rating: 5
-    },
-    {
-      id: 2,
-      name: "Sarah Chen",
-      role: "Product Manager",
-      company: "EduVerse Inc.",
-      initials: "SC",
-      quote: "Working with Vince on Kwentong Interaktibo was a game-changer for our platform. He understood the vision immediately and translated it into a polished, interactive experience that our educators love using daily.",
-      rating: 5
-    },
-    {
-      id: 3,
-      name: "James Oliveira",
-      role: "Operations Director",
-      company: "BrewCraft Co.",
-      initials: "JO",
-      quote: "The POS system Vince built for us handles everything — inventory, sales tracking, and reporting. It's robust, intuitive, and has significantly reduced our overhead. Highly recommend his work.",
-      rating: 5
-    },
-    {
-      id: 4,
-      name: "Dr. Amara Santos",
-      role: "Head of IT",
-      company: "MedConnect Hospital",
-      initials: "AS",
-      quote: "Vince engineered a hospital management system that streamlined our entire workflow. Patient records, staff management, and reporting are now seamless. His attention to data integrity is remarkable.",
-      rating: 5
-    },
-    {
-      id: 5,
-      name: "Ricardo Tan",
-      role: "Startup Founder",
-      company: "SecureID Labs",
-      initials: "RT",
-      quote: "The facial recognition attendance system Vince developed for us was incredibly accurate and fast. He has a deep understanding of AI integration and delivered a production-ready solution ahead of schedule.",
-      rating: 5
-    },
-    {
-      id: 6,
-      name: "Elena Vasquez",
-      role: "Engineering Lead",
-      company: "CloudScale PH",
-      initials: "EV",
-      quote: "I've worked with many developers, but Vince stands out for his architectural thinking. He doesn't just write code — he designs systems that scale. Our API performance improved 3x after his refactor.",
-      rating: 5
+      ],
+      projectIds: ["hospital-management"],
     }
   ],
   certifications: [
@@ -248,85 +240,109 @@ export const portfolioData = {
       id: 1,
       title: "Advanced Seminar Series (Day 1)",
       issuer: "DNSC",
-      date: "2024",
-      image: "/assets/certificates/Certificate of Completion - Day 1 Advanced Seminar Series.jpg"
+      date: "2025",
+      image: "/assets/certificates/Certificate of Completion - Day 1 Advanced Seminar Series.jpg",
+      width: 2000,
+      height: 1414
     },
     {
       id: 2,
       title: "Advanced Seminar Series (Day 2)",
       issuer: "DNSC",
-      date: "2024",
-      image: "/assets/certificates/Certificate of Completion - Day 2 Advanced Seminar Series.jpg"
+      date: "2025",
+      image: "/assets/certificates/Certificate of Completion - Day 2 Advanced Seminar Series.jpg",
+      width: 2000,
+      height: 1414
     },
     {
       id: 3,
       title: "OJT Completion",
       issuer: "DNSC",
-      date: "2024",
-      image: "/assets/certificates/Certificate of Completion - OJT.jpg"
+      date: "2026",
+      image: "/assets/certificates/Certificate of Completion - OJT.jpg",
+      width: 1070,
+      height: 827
     },
     {
       id: 4,
       title: "Capstone Project Exhibit",
       issuer: "DNSC",
-      date: "2024",
-      image: "/assets/certificates/Certificate of Participation - Capstone Project Exhibit.png"
+      date: "2026",
+      image: "/assets/certificates/Certificate of Participation - Capstone Project Exhibit.png",
+      width: 2000,
+      height: 1414
     },
     {
       id: 5,
       title: "Community Service Activity",
       issuer: "DNSC",
-      date: "2024",
-      image: "/assets/certificates/Certificate of Participation - Community Service Activity DNSC premises.jpg"
+      date: "2026",
+      image: "/assets/certificates/Certificate of Participation - Community Service Activity DNSC premises.jpg",
+      width: 1070,
+      height: 827
     },
     {
       id: 6,
       title: "Hackathon Participation",
       issuer: "DNSC",
       date: "2024",
-      image: "/assets/certificates/Certificate of Participation - HACKATHON.jpeg"
+      image: "/assets/certificates/Certificate of Participation - HACKATHON.jpeg",
+      width: 1200,
+      height: 896
     },
     {
       id: 7,
       title: "ICARI 2025 Participation",
       issuer: "ICARI",
       date: "2025",
-      image: "/assets/certificates/Certificate of Participation - ICARI 2025.jpg"
+      image: "/assets/certificates/Certificate of Participation - ICARI 2025.jpg",
+      width: 2000,
+      height: 1414
     },
     {
       id: 8,
       title: "Universitas TRILOGI",
       issuer: "Universitas TRILOGI",
-      date: "2024",
-      image: "/assets/certificates/Certificate of Participation - Universitas TRILOGI.png"
+      date: "2026",
+      image: "/assets/certificates/Certificate of Participation - Universitas TRILOGI.png",
+      width: 824,
+      height: 584
     },
     {
       id: 9,
       title: "Presenter at ICARI 2025",
       issuer: "ICARI",
       date: "2025",
-      image: "/assets/certificates/Certificate of Recognition - as Presenters at ICARI 2025.jpg"
+      image: "/assets/certificates/Certificate of Recognition - as Presenters at ICARI 2025.jpg",
+      width: 2000,
+      height: 1414
     },
     {
       id: 10,
       title: "Deployment Accomplishment",
       issuer: "DNSC",
-      date: "2024",
-      image: "/assets/certificates/Deployment Accomplishment Certfiicate.png"
+      date: "2026",
+      image: "/assets/certificates/deployment-accomplishment.webp",
+      width: 2400,
+      height: 1698
     },
     {
       id: 11,
       title: "Institute Awards Online Platform",
       issuer: "DNSC",
-      date: "2024",
-      image: "/assets/certificates/Institute Awards Online Platform Certificate.jpg"
+      date: "2026",
+      image: "/assets/certificates/Institute Awards Online Platform Certificate.jpg",
+      width: 1070,
+      height: 805
     },
     {
       id: 12,
       title: "Introduction to Packet Tracer",
       issuer: "Cisco",
       date: "2024",
-      image: "/assets/certificates/Introduction to Packet Tracer - Cisco.png"
+      image: "/assets/certificates/Introduction to Packet Tracer - Cisco.png",
+      width: 1192,
+      height: 799
     }
   ]
 };

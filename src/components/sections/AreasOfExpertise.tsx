@@ -1,28 +1,36 @@
-import { ExpertiseCarousel } from "@/components/ui/ExpertiseCarousel";
+import { ArrowUpRight, BriefcaseBusiness, Globe, Layers3, Workflow } from "lucide-react";
+import { portfolioData } from "@/data/portfolio";
 
 export function AreasOfExpertise() {
   return (
-    <section className="relative w-full overflow-hidden bg-transparent">
-      <div className="container mx-auto px-6 py-20">
-        <div className="flex flex-col md:flex-row items-center justify-between mb-12 relative z-10">
+    <section id="services" className="section" aria-labelledby="services-heading" tabIndex={-1}>
+      <div className="site-container">
+        <div className="section-head">
           <div>
-            <div className="flex items-center gap-4 mb-4">
-              <div className="w-8 h-[1px] bg-white/50" />
-              <span className="text-white/80 text-xs font-bold uppercase tracking-[0.3em]">
-                Specializations
-              </span>
-            </div>
-            <h2 className="text-white font-black text-4xl md:text-5xl tracking-tighter">
-              Areas of Expertise
-            </h2>
+            <h2 id="services-heading" className="section-title">Services</h2>
           </div>
+          <p className="section-intro">Websites, portfolios, and custom systems for businesses and professionals.</p>
         </div>
-      </div>
-
-      {/* The 3D Carousel spans full width, pulled up to reduce empty space */}
-      <div className="-mt-20 md:-mt-32">
-        <ExpertiseCarousel />
+        <ul className="expertise-grid">
+          {portfolioData.services.map(({ id, title, description }) => {
+            const Icon = serviceIcons[id] ?? Globe;
+            return (
+              <li className="expertise-card" key={id}>
+                <Icon aria-hidden="true" size={24} />
+                <div><h3>{title}</h3><p>{description}</p></div>
+              </li>
+            );
+          })}
+        </ul>
+        <a href="#contact" className="text-link mt-6">Discuss your project <ArrowUpRight aria-hidden="true" size={18} /></a>
       </div>
     </section>
   );
 }
+
+const serviceIcons: Record<string, typeof Globe> = {
+  "web-dev": Globe,
+  "ai-solutions": BriefcaseBusiness,
+  iot: Layers3,
+  "system-architecture": Workflow,
+};

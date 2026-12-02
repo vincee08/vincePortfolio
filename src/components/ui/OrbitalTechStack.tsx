@@ -31,14 +31,7 @@ const getTechLogo = (tech: string) => {
   return null;
 };
 
-const getFallbackIcon = (tech: string) => {
-  if (tech === "REST APIs") return Server;
-  if (tech === "IoT Sensors") return Cpu;
-  return null;
-};
-
 const RADIUS_1 = 120;
-const RADIUS_2 = 220;
 const RADIUS_3 = 320;
 
 const allTechs = [
@@ -70,7 +63,6 @@ const TechNode = ({
   totalOnEllipse: number;
 }) => {
   const logoUrl = getTechLogo(tech);
-  const FallbackIcon = getFallbackIcon(tech);
   
   const orbitColors = {
     1: "border-blue-500/50 bg-blue-500/10",
@@ -133,8 +125,10 @@ const TechNode = ({
                 : ""
             }`}
           />
-        ) : FallbackIcon ? (
-          <FallbackIcon size={24} className="text-white" />
+        ) : tech === "REST APIs" ? (
+          <Server size={24} className="text-white" />
+        ) : tech === "IoT Sensors" ? (
+          <Cpu size={24} className="text-white" />
         ) : (
           <span className="text-xs text-white font-bold">{tech.slice(0,3)}</span>
         )}

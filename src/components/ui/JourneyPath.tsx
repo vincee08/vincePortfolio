@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { PieChart } from "lucide-react";
+import type { portfolioData } from "@/data/portfolio";
 
-export function JourneyPath({ journey }: { journey: any[] }) {
+export function JourneyPath({ journey }: { journey: (typeof portfolioData.journey)[number][] }) {
   // Pre-defined coordinates for the exact looping layout. 
   // We have up to 8 slots available in this path.
   const pathCoordinates = [

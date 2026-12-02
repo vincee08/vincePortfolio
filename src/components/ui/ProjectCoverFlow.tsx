@@ -2,8 +2,11 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import type { portfolioData } from "@/data/portfolio";
 
-export function ProjectCoverFlow({ projects, onSelectProject }: { projects: any[], onSelectProject: (p: any) => void }) {
+type Project = (typeof portfolioData.projects)[number];
+
+export function ProjectCoverFlow({ projects, onSelectProject }: { projects: Project[], onSelectProject: (p: Project) => void }) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   // Constants for spacing

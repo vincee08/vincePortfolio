@@ -4,6 +4,9 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import Image from "next/image";
+import type { portfolioData } from "@/data/portfolio";
+
+type Project = (typeof portfolioData.projects)[number];
 
 function GithubIcon({ size = 18 }: { size?: number }) {
   return (
@@ -24,7 +27,7 @@ function GithubIcon({ size = 18 }: { size?: number }) {
   );
 }
 
-export function ProjectSlider({ projects }: { projects: any[] }) {
+export function ProjectSlider({ projects }: { projects: Project[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const activeProject = projects[activeIndex];
 
@@ -180,9 +183,9 @@ export function ProjectSlider({ projects }: { projects: any[] }) {
                 x = distance === 0 ? 0 : 120 + (distance * 80);
               }
 
-              let scale = distance === 0 ? 1 : 0.85 - (distance * 0.1);
-              let zIndex = 50 - distance;
-              let opacity = distance === 0 ? 1 : 1 - (distance * 0.2);
+              const scale = distance === 0 ? 1 : 0.85 - (distance * 0.1);
+              const zIndex = 50 - distance;
+              const opacity = distance === 0 ? 1 : 1 - (distance * 0.2);
 
               return (
                 <motion.div

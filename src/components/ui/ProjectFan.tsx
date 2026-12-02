@@ -2,7 +2,10 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Database, Waves, Focus, Coffee, Activity, Code2, Cpu } from "lucide-react";
+import { Waves, Focus, Coffee, Activity, Code2, Cpu } from "lucide-react";
+import type { portfolioData } from "@/data/portfolio";
+
+type Project = (typeof portfolioData.projects)[number];
 
 const getCardTheme = (id: string) => {
   switch (id) {
@@ -15,7 +18,7 @@ const getCardTheme = (id: string) => {
   }
 }
 
-export function ProjectFan({ projects, onSelectProject }: { projects: any[], onSelectProject: (p: any) => void }) {
+export function ProjectFan({ projects, onSelectProject }: { projects: Project[], onSelectProject: (p: Project) => void }) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
@@ -31,8 +34,8 @@ export function ProjectFan({ projects, onSelectProject }: { projects: any[], onS
         const Icon = theme.icon;
         
         // Fanning Math
-        let rotateZ = distance * 12; // Rotate each card by 12 degrees multiplied by its distance from center
-        let x = distance * 90; // Spread them horizontally
+        const rotateZ = distance * 12; // Rotate each card by 12 degrees multiplied by its distance from center
+        const x = distance * 90; // Spread them horizontally
         let y = Math.abs(distance) * 20; // Arch them downwards
         let scale = 1 - Math.abs(distance) * 0.05; // Slightly scale down outer cards
         let zIndex = 100 - Math.abs(distance);

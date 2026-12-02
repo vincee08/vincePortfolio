@@ -1,9 +1,9 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { X, ExternalLink, CheckCircle2 } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 
 interface ProjectModalProps {
@@ -40,11 +40,12 @@ function GithubIcon({ size = 18 }: { size?: number }) {
   );
 }
 
+const subscribe = () => () => {};
+
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(subscribe, () => true, () => false);
 
   useEffect(() => {
-    setMounted(true);
     
     // Lock body scroll when modal opens
     document.body.style.overflow = "hidden";
