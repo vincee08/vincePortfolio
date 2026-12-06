@@ -1,0 +1,31 @@
+@property --logo-hover-progress {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.mark {
+  --logo-glow: max(var(--logo-hover-progress, 0), var(--logo-keyboard-focus, 0));
+  transform-origin: center;
+  /* Keep the shadow geometry fixed while the same progress drives scale and glow. */
+  filter: var(--logo-tone, brightness(1)) drop-shadow(
+    0 .0625rem .375rem color-mix(in srgb, var(--color-accent) calc(32% * var(--logo-glow)), transparent)
+  );
+}
+
+.target:focus-visible > .mark {
+  --logo-keyboard-focus: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .target:hover > .mark {
+    --logo-hover-progress: 1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .mark {
+    transform: scale(calc(1 + .12 * var(--logo-hover-progress, 0)));
+    transition: --logo-hover-progress var(--duration-fast) var(--ease-standard);
+  }
+}

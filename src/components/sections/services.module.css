@@ -1,0 +1,190 @@
+.container {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.header {
+  display: grid;
+  gap: 1rem 2rem;
+  align-items: end;
+  justify-items: start;
+}
+
+.header h2 {
+  font-size: clamp(2rem, 3.65vw, 3.25rem);
+  font-weight: 725;
+}
+
+.header p {
+  margin-block-start: .5rem;
+  text-wrap: pretty;
+}
+
+.contactLink { text-align: start; }
+
+.offerings {
+  display: grid;
+  border-block-start: 1px solid var(--color-border-default);
+}
+
+.offering {
+  min-width: 0;
+  padding-block: clamp(1.25rem, 2.75vw, 2rem);
+  border-block-end: 1px solid var(--color-border-subtle);
+}
+
+.offeringBody {
+  display: grid;
+  align-items: start;
+  gap: 1rem;
+}
+
+.summary p {
+  max-width: 60ch;
+  margin-block-start: .625rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.identity {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: .625rem;
+  align-items: start;
+}
+
+.identity > svg {
+  margin-block-start: .125rem;
+  color: var(--color-accent);
+}
+
+.identity h3 {
+  font-size: clamp(1.25rem, 2.15vw, 1.625rem);
+  font-weight: 715;
+  letter-spacing: -.03em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.offering:nth-child(-n + 2) .identity h3 {
+  font-size: clamp(1.375rem, 2.75vw, 2rem);
+}
+
+.label {
+  color: var(--color-accent);
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.deliverables {
+  display: grid;
+  gap: .375rem 1rem;
+  margin-block-start: .625rem;
+}
+
+.deliverables li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .5rem;
+  align-items: start;
+  line-height: 1.45;
+}
+
+.deliverables svg {
+  margin-block-start: .1875rem;
+  color: var(--color-accent);
+}
+
+.evidence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin-block-start: .125rem;
+}
+
+.evidence li { min-width: 0; }
+
+.evidence a {
+  justify-content: flex-start;
+  text-align: start;
+}
+
+@media (min-width: 44rem) {
+  .header { grid-template-columns: minmax(0, 1fr) auto; }
+
+  .offerings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .offering:nth-child(-n + 2) {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 1rem;
+  }
+
+  .offering:first-child { padding-inline-end: clamp(1.25rem, 3vw, 2rem); }
+
+  .offering:nth-child(2) {
+    padding-inline-start: clamp(1.25rem, 3vw, 2rem);
+    border-inline-start: 1px solid var(--color-border-subtle);
+  }
+
+  .offering:nth-child(-n + 2) .offeringBody {
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+  }
+
+  .offering:nth-child(n + 3) {
+    grid-column: 1 / -1;
+  }
+
+  .offering:nth-child(n + 3) .offeringBody {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 1rem clamp(1.5rem, 3vw, 2.5rem);
+  }
+}
+
+@media (44rem <= width < 64rem) {
+  .offering:nth-child(n + 3) .offeringBody > :nth-child(2) {
+    grid-row: span 2;
+    grid-column: 2;
+  }
+
+  .offering:nth-child(n + 3) .offeringBody > :last-child { grid-column: 1; }
+}
+
+@media (min-width: 64rem) {
+  .offering:nth-child(n + 3) .offeringBody {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, .82fr);
+  }
+
+  .offering:nth-child(n + 3) .evidence { display: grid; }
+}
+
+@media (min-width: 70rem) {
+  .offering:nth-child(-n + 2) .deliverables { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .offering[data-services-visible] > [data-services-reveal] {
+    animation: service-reveal var(--duration-normal) var(--ease-standard) backwards;
+  }
+
+  .offering [data-services-reveal]:focus-within { animation: none; }
+
+  .contactLink svg,
+  .evidence a svg { transition: transform var(--duration-fast) var(--ease-standard); }
+
+  .contactLink:focus-visible svg { transform: translateY(.125rem); }
+  .evidence a:focus-visible svg { transform: translateX(.125rem); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .contactLink:hover svg { transform: translateY(.125rem); }
+  .evidence a:hover svg { transform: translateX(.125rem); }
+}
+
+@keyframes service-reveal {
+  from { opacity: .82; transform: translateY(.375rem); }
+}

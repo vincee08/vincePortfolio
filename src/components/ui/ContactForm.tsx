@@ -8,10 +8,10 @@ const endpoint = "https://api.web3forms.com/submit";
 const accessKey = "82c0d72d-0a64-4a3f-87e4-49d93f603ce7";
 
 const fields = [
-  { name: "name", label: "Full name", missing: "Enter your name.", type: "text", autoComplete: "name", maxLength: 120 },
-  { name: "email", label: "Email address", missing: "Enter your email address.", type: "email", autoComplete: "email", maxLength: 254 },
-  { name: "subject", label: "Subject", missing: "Enter a subject.", type: "text", maxLength: 180 },
-  { name: "message", label: "Message", missing: "Enter a message.", type: "textarea", maxLength: 5000 },
+  { name: "name", label: "Full name", placeholder: "Your name", missing: "Enter your name.", type: "text", autoComplete: "name", maxLength: 120 },
+  { name: "email", label: "Email address", placeholder: "you@example.com", missing: "Enter your email address.", type: "email", autoComplete: "email", maxLength: 254 },
+  { name: "subject", label: "Subject", placeholder: "What would you like to discuss?", missing: "Enter a subject.", type: "text", maxLength: 180 },
+  { name: "message", label: "Message", placeholder: "Tell me more about your project or opportunity.", missing: "Enter a message.", type: "textarea", maxLength: 5000 },
 ] as const;
 
 type Field = (typeof fields)[number];
@@ -72,8 +72,8 @@ export function ContactForm() {
         body: JSON.stringify(Object.fromEntries(data)),
         signal: AbortSignal.timeout(15_000),
       });
-      const result: { success?: boolean } = await response.json();
-      if (!response.ok || !result.success) throw new Error("Submission failed");
+      const result: { success?: unknown } | null = await response.json();
+      if (!response.ok || result?.success !== true) throw new Error("Submission failed");
       form.reset();
       setStatus({ state: "success", message: "Your message was sent. Thanks for reaching out." });
     } catch {
@@ -84,8 +84,8 @@ export function ContactForm() {
   };
 
   return (
-    <form className="card contact-form" ref={formRef} action={endpoint} method="post" onSubmit={submit} aria-labelledby="contact-form-title">
-      <h3 id="contact-form-title">Send a message</h3>
+    <form className="contact-form" ref={formRef} action={endpoint} method="post" onSubmit={submit} aria-labelledby="contact-form-title" data-contact-sequence>
+      <h3 id="contact-form-title" className="sr-only">Send a message</h3>
       <input type="hidden" name="access_key" value={accessKey} />
       <input type="hidden" name="from_name" value="Portfolio Contact Form" />
       <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
@@ -97,6 +97,7 @@ export function ContactForm() {
             id,
             name: field.name,
             className: "field",
+            placeholder: field.placeholder,
             required: true,
             readOnly: submitting,
             maxLength: field.maxLength,
@@ -115,9 +116,9 @@ export function ContactForm() {
           };
 
           return (
-            <div className="form-field" key={field.name} data-wide={field.name === "subject" || field.name === "message"}>
-              <label htmlFor={id}>{field.label}</label>
-              {field.type === "textarea" ? <textarea {...controlProps} rows={5} /> : (
+            <div className="form-field" key={field.name} data-wide={field.name === "subject" || field.name === "message"} data-contact-reveal>
+              <label htmlFor={id}>{field.label} <span aria-hidden="true">*</span></label>
+              {field.type === "textarea" ? <textarea {...controlProps} rows={4} /> : (
                 <input {...controlProps} type={field.type} autoComplete={"autoComplete" in field ? field.autoComplete : undefined} />
               )}
               {error && <p className="field-error" id={id + "-error"}>{error}</p>}

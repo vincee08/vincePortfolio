@@ -1,0 +1,191 @@
+.footer {
+  --size-container-wide: 80rem;
+  padding-block: clamp(1.5rem, 2.6vw, 2.25rem) 1.5rem;
+  background: var(--color-bg-canvas);
+  color: var(--color-text-secondary);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1rem;
+  padding-block: clamp(1.5rem, 2.5vw, 2.25rem) clamp(1.75rem, 3vw, 2.75rem);
+  border-block-start: 1px solid var(--color-border-default);
+}
+
+.identity,
+.connect { grid-column: 1 / -1; }
+
+.name {
+  color: var(--color-text-primary);
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-weight: 750;
+  letter-spacing: -.04em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.name span,
+.label { color: var(--color-accent); }
+
+.role {
+  margin-block-start: .5rem;
+  color: var(--color-text-primary);
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.description {
+  max-inline-size: 43ch;
+  margin-block-start: 1rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin-block-start: 1.5rem;
+  font-size: .875rem;
+  line-height: 1.4;
+}
+
+.location::before {
+  inline-size: .5rem;
+  block-size: .5rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-accent);
+  content: "";
+}
+
+.label {
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.links { margin-block-start: .625rem; }
+
+.links a {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  color: var(--color-text-primary);
+}
+
+.links a span {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+}
+
+.links a:is(:hover, :focus-visible),
+.topLink:is(:hover, :focus-visible) { color: var(--color-accent); }
+
+.links a:is(:hover, :focus-visible) span { background-size: 100% 1px; }
+
+.footer .cta {
+  min-inline-size: 11.5rem;
+  min-block-size: 3rem;
+  justify-content: space-between;
+  margin-block-start: 1.25rem;
+  padding: .5rem 1rem;
+  border-radius: 999px;
+  font-size: .9375rem;
+}
+
+.socialHeading {
+  margin-block-start: 1.5rem;
+  font-size: .875rem;
+  line-height: 1.4;
+}
+
+.socials {
+  --social-gap: 0rem;
+  --social-mark-size: 1.625rem;
+  /* Align the visible mark with the label while keeping the full hit area. */
+  margin-inline-start: -.5rem;
+}
+
+.bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .5rem 1rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--color-border-subtle);
+  font-size: .875rem;
+  line-height: 1.45;
+}
+
+.credit { grid-column: 1 / -1; }
+
+.topLink {
+  display: inline-flex;
+  grid-column: 2;
+  grid-row: 1;
+  min-block-size: 2.75rem;
+  align-items: center;
+  justify-self: end;
+  gap: .625rem;
+  color: var(--color-text-primary);
+  font-weight: 650;
+}
+
+.topIcon {
+  display: grid;
+  inline-size: 2rem;
+  block-size: 2rem;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+}
+
+.topLink:is(:hover, :focus-visible) .topIcon {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+
+@media (min-width: 40rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(13.75rem, 1.25fr);
+    column-gap: clamp(1.5rem, 3.125vw, 3rem);
+  }
+
+  .connect { grid-column: auto; }
+  .bottom { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .credit { grid-column: auto; text-align: center; }
+  .topLink { grid-column: auto; grid-row: auto; }
+}
+
+@media (min-width: 64rem) {
+  .columns {
+    grid-template-columns: minmax(0, 2.5fr) minmax(0, 1fr) minmax(0, 1.05fr) minmax(13.75rem, 1.875fr);
+  }
+
+  .identity { grid-column: auto; }
+  .bottom { padding-block-start: 1.125rem; }
+  .footer { padding-block-end: 2.125rem; }
+}
+
+@media (min-width: 64rem) and (pointer: fine) {
+  .links a { min-block-size: 2.25rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .links a,
+  .topLink { transition: color var(--duration-fast) var(--ease-standard); }
+
+  .links a span { transition: background-size var(--duration-fast) var(--ease-standard); }
+
+  .topIcon {
+    transition: background-color var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast);
+  }
+}

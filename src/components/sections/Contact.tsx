@@ -1,50 +1,48 @@
-import { ArrowUpRight, Mail, Phone } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { ContactForm } from "@/components/ui/ContactForm";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { SocialLinks } from "@/components/ui/SocialLinks";
+import styles from "./contact.module.css";
 
 const { personal } = portfolioData;
 const contactMethods = [
-  { label: "Email", value: personal.email, href: `mailto:${personal.email}`, icon: Mail },
-  { label: "Phone", value: personal.phone, href: `tel:${personal.phone.replace(/\s/g, "")}`, icon: Phone },
+  { label: "Email", value: personal.email, href: `mailto:${personal.email}` },
+  { label: "Phone", value: personal.phone, href: `tel:${personal.phone.replace(/\s/g, "")}` },
 ];
-const socialLinks = [
-  { label: "LinkedIn", href: personal.socials.linkedin },
-  { label: "GitHub", href: personal.socials.github },
-  { label: "WhatsApp", href: personal.socials.whatsapp },
-  { label: "Facebook", href: personal.socials.facebook },
-  { label: "Instagram", href: personal.socials.instagram },
-];
-
 export function Contact() {
   return (
     <section id="contact" className="section section-alt" aria-labelledby="contact-heading" tabIndex={-1}>
-      <div className="site-container">
-        <div className="section-head">
-          <div>
-            <p className="section-kicker">{personal.availability}</p>
-            <h2 id="contact-heading" className="section-title">Let&apos;s talk about your project</h2>
-          </div>
-        </div>
-        <div className="contact-grid">
-          <div>
-            <div className="contact-list">
-              {contactMethods.map(({ label, value, href, icon: Icon }) => (
-                <a className="contact-method" key={label} href={href}>
-                  <Icon aria-hidden="true" size={20} />
-                  <span><small>{label}</small><strong>{value}</strong></span>
-                </a>
-              ))}
+      <ScrollReveal scope="contact" className={`site-container ${styles.layout}`}>
+        <p className={styles.label}>Contact</p>
+        <h2 id="contact-heading" className={styles.heading} data-contact-sequence data-contact-reveal>
+          <span>Let&apos;s work</span>{" "}<span>together.</span>
+        </h2>
+        <p className={styles.intro} data-contact-sequence data-contact-reveal>
+          Have a project in mind? Let&apos;s discuss your ideas, technical requirements, or opportunities to collaborate.
+        </p>
+
+        <ContactForm />
+
+        <div className={styles.direct} data-contact-sequence>
+          <dl className={styles.details} data-contact-reveal>
+            {contactMethods.map(({ label, value, href }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd><a className={styles.method} href={href}>{value} <ArrowUpRight aria-hidden="true" size={16} /></a></dd>
+              </div>
+            ))}
+            <div>
+              <dt>Location</dt>
+              <dd className={styles.location}>{personal.location}</dd>
             </div>
-            <p className="mt-6 muted">{personal.location}</p>
-            <ul className="social-links" aria-label="Social profiles">
-              {socialLinks.map(({ label, href }) => (
-                <li key={label}><a className="text-link" href={href} target="_blank" rel="noopener noreferrer">{label} <ArrowUpRight aria-hidden="true" size={16} /></a></li>
-              ))}
-            </ul>
+          </dl>
+          <div>
+            <h3 id="contact-socials-heading" className={styles.socialHeading}>Find me online</h3>
+            <SocialLinks className={styles.socials} labelledBy="contact-socials-heading" itemAttributes={{ "data-contact-reveal": "" }} />
           </div>
-          <ContactForm />
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

@@ -2,18 +2,23 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 
 const navigationLinks = [
+  { label: "About", id: "about" },
   { label: "Work", id: "projects" },
   { label: "Services", id: "services" },
-  { label: "About", id: "about" },
-  { label: "Tech stack", id: "tech-stack" },
+  { label: "Technologies", id: "tech-stack" },
   { label: "Journey", id: "journey" },
   { label: "Credentials", id: "certifications" },
 ];
 
 export function Navbar({ name }: { name: string }) {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const isProjectRoute = pathname === "/projects" || pathname.startsWith("/projects/");
   const { setTheme } = useTheme();
   const [activeSection, setActiveSection] = useState("");
   const [isScrolled, setIsScrolled] = useState(false);
@@ -26,15 +31,16 @@ export function Navbar({ name }: { name: string }) {
     const header = headerRef.current;
     if (!header) return;
 
-    const sections = document.querySelectorAll<HTMLElement>("main > section[id]");
+    const sections = document.querySelectorAll<HTMLElement>("main > section[id]:not(#top)");
     let observer: IntersectionObserver;
     const observeSections = () => {
       observer?.disconnect();
-      const readingLine = Math.min(window.innerHeight - 2, header.offsetHeight + 24);
+      const viewportHeight = window.innerHeight;
+      const readingLine = Math.max(0, Math.min(viewportHeight - 2, header.offsetHeight + 24));
       observer = new IntersectionObserver((entries) => {
         const current = entries.find((entry) => entry.isIntersecting);
-        if (current) setActiveSection(current.target.id);
-      }, { rootMargin: `-${readingLine}px 0px -${window.innerHeight - readingLine - 1}px 0px` });
+        setActiveSection(current?.target.id ?? "");
+      }, { rootMargin: `${-readingLine}px 0px ${readingLine + 1 - viewportHeight}px 0px` });
       sections.forEach((section) => observer.observe(section));
     };
 
@@ -59,17 +65,20 @@ export function Navbar({ name }: { name: string }) {
       window.removeEventListener("resize", observeSections);
       desktop.removeEventListener("change", closeForDesktop);
     };
-  }, []);
+  }, [pathname]);
 
+  const sectionHref = (id: string) => (isHome ? "#" : "/#") + id;
   const navigationItems = navigationLinks.map(({ label, id }) => (
     <li key={id}>
-      <a href={"#" + id} aria-current={activeSection === id ? "location" : undefined}>
-        {label}
-      </a>
+      {id === "projects" && isProjectRoute ? (
+        <Link href="/projects" aria-current={pathname === "/projects" ? "page" : "location"}>All projects</Link>
+      ) : (
+        <a href={sectionHref(id)} aria-current={isHome && activeSection === id ? "location" : undefined}>{label}</a>
+      )}
     </li>
   ));
   const contactAction = (
-    <a className="button button-primary" href="#contact" aria-current={activeSection === "contact" ? "location" : undefined}>
+    <a className="button button-primary" href={sectionHref("contact")} aria-current={isHome && activeSection === "contact" ? "location" : undefined}>
       Let&apos;s talk <ArrowUpRight aria-hidden="true" size={16} />
     </a>
   );
@@ -78,7 +87,7 @@ export function Navbar({ name }: { name: string }) {
     <header className="site-header" data-scrolled={isScrolled} ref={headerRef}>
       <a href="#main-content" className="site-skip-link">Skip to main content</a>
       <div className="site-container header-inner">
-        <a href="#top" className="site-wordmark">{name}</a>
+        <a href={sectionHref("top")} className="site-wordmark">{name}</a>
         <nav className="desktop-navigation" aria-label="Primary navigation">
           <ul>{navigationItems}</ul>
         </nav>

@@ -1,0 +1,30 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem var(--social-gap, clamp(.375rem, 1vw, .75rem));
+}
+
+.link {
+  composes: target from "./logo-hover.module.css";
+  display: grid;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.mark {
+  composes: mark from "./logo-hover.module.css";
+  display: grid;
+  inline-size: var(--social-mark-size, 2.125rem);
+  block-size: var(--social-mark-size, 2.125rem);
+}
+
+.mark::before {
+  background: currentColor;
+  /* Give the SVG a square viewport so it centers its artwork before scaling. */
+  mask: var(--social-asset) center / 100% 100% no-repeat;
+  content: "";
+}

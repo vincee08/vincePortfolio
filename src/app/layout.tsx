@@ -1,28 +1,24 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
+import { portfolioData } from "@/data/portfolio";
+import { pageMetadata } from "@/lib/metadata";
 import "./globals.css";
 import "./redesign.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const { personal } = portfolioData;
 
 export const metadata: Metadata = {
-  title: "Vince Buladaco — Full-Stack Developer & Solutions Architect",
-  description: "Senior Full-Stack Developer specializing in high-performance web applications, AI integration, and IoT systems. Building intelligent digital solutions from Davao City, Philippines.",
-  keywords: ["Full-Stack Developer", "React", "Next.js", "AI Solutions", "IoT Systems", "Philippines Developer"],
-  authors: [{ name: "Vince Buladaco" }],
-  openGraph: {
-    title: "Vince Buladaco — Full-Stack Developer & Solutions Architect",
-    description: "Senior Full-Stack Developer specializing in React, Next.js, AI Solutions, and IoT Systems.",
-    siteName: "Vince Buladaco Portfolio",
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary",
-    title: "Vince Buladaco — Full-Stack Developer",
-    description: "Senior Full-Stack Developer specializing in React, Next.js, AI Solutions, and IoT Systems.",
-  },
+  metadataBase: new URL(personal.siteUrl),
+  ...pageMetadata(
+    personal.name + " | " + personal.title,
+    "Vince Buladaco is a full-stack developer and IT instructor in Davao City. Explore selected work, case studies, and web development services.",
+    "/",
+  ),
+  authors: [{ name: personal.name }],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -30,7 +26,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" suppressHydrationWarning>
       <body className={inter.variable}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <Navbar name={personal.name} />
           {children}
+          <Footer />
         </ThemeProvider>
       </body>
     </html>
